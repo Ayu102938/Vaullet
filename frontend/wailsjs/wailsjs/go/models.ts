@@ -1,39 +1,37 @@
 export namespace main {
 	
-	export class Transaction {
+	export class Entry {
 	    id: number;
-	    product: string;
-	    applicant_name: string;
-	    date: string;
-	    purpose: string;
-	    explanation: string;
-	    price: number;
-	    expenditure: string;
+	    kind: string;
 	    category: string;
-	    status: string;
-	    rejected_reason: string;
-	    receipt: string;
-	    is_advance_application: string;
+	    subcategory: string;
+	    title: string;
+	    memo: string;
+	    amount: number;
+	    account: string;
+	    date: string;
+	    receipt_path: string;
+	    created_at: string;
+	    updated_at: string;
 	
 	    static createFrom(source: any = {}) {
-	        return new Transaction(source);
+	        return new Entry(source);
 	    }
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.id = source["id"];
-	        this.product = source["product"];
-	        this.applicant_name = source["applicant_name"];
-	        this.date = source["date"];
-	        this.purpose = source["purpose"];
-	        this.explanation = source["explanation"];
-	        this.price = source["price"];
-	        this.expenditure = source["expenditure"];
+	        this.kind = source["kind"];
 	        this.category = source["category"];
-	        this.status = source["status"];
-	        this.rejected_reason = source["rejected_reason"];
-	        this.receipt = source["receipt"];
-	        this.is_advance_application = source["is_advance_application"];
+	        this.subcategory = source["subcategory"];
+	        this.title = source["title"];
+	        this.memo = source["memo"];
+	        this.amount = source["amount"];
+	        this.account = source["account"];
+	        this.date = source["date"];
+	        this.receipt_path = source["receipt_path"];
+	        this.created_at = source["created_at"];
+	        this.updated_at = source["updated_at"];
 	    }
 	}
 
