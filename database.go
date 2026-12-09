@@ -16,21 +16,44 @@ func InitDB() *sql.DB {
 
 	// 家計簿の1記録 = entries
 	query := `
+		PRAGMA foreign_keys = ON;
+		
+		CREATE TABLE IF NOT EXISTS accounts (
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			name TEXT NOT NULL UNIQUE,
+			initial_balance INTEGER NOT NULL DEFAULT 0,
+			sort_order INTEGER NOT NULL DEFAULT 0,
+			created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+	);
+
+	CREATE TABLE IF NOT EXISTS categories (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		name TEXT NOT NULL,
+		kind TEXT NOT NULL CHECK(kind IN ('income','expense')),
+		color TEXT NOT NULL DEFAULT '#8884d8',
+		sort_order INTEGER NOT NULL DEFAULT 0,
+		created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+	);
+
 		CREATE TABLE IF NOT EXISTS entries (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			kind TEXT NOT NULL DEFAULT 'expense',
-			category TEXT NOT NULL,
+			kind TEXT NOT NULL CHECK(kind IN('income','expense','transfer')),
+			account_id INTEGER NOT NULL REFERENCES accounts(id),
+			to_account_id INTEGER REFERENCES accounts(id),
+			category_id INTEGER REFERENCES categories(id),
 			subcategory TEXT,
 			title TEXT NOT NULL,
 			memo TEXT,
-			amount REAL NOT NULL,
-			account TEXT NOT NULL DEFAULT 'cash',
+			amount INTEGER NOT NULL CHECK(amount > 0),
 			date TEXT NOT NULL,
 			created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 		);
 		CREATE INDEX IF NOT EXISTS idx_entries_date ON entries(date);
-		CREATE INDEX IF NOT EXISTS idx_entries_category ON entries(category);
+		CREATE INDEX IF NOT EXISTS idx_entries_category ON entries(category_id);
+		CREATE INDEX IF NOT EXISTS idx_entries_account ON entries(account_id);
 	`
 
 	// SQL文をdbに送信して実行

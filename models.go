@@ -6,8 +6,8 @@ type Entry struct {
 	Id          int    `json:"id"`
 	Kind        string `json:"kind"`          // income | expense
 	AccountId   int    `json:"account_id"`    // 対象口座
-	ToAccountId int    `json:"to_account_id"` // 振替時の対象の口座
-	CategoryId  int    `json:"category_id"`   // カテゴリ設定時のid
+	ToAccountId *int   `json:"to_account_id"` // 振替時の対象の口座
+	CategoryId  *int   `json:"category_id"`   // カテゴリ設定時のid
 	Subcategory string `json:"subcategory"`   // 細分類（任意）
 	Title       string `json:"title"`         // 項目名
 	Memo        string `json:"memo"`          // 備考
@@ -27,6 +27,7 @@ type Account struct {
 	UpdatedAt      string `json:"updated_at"`
 }
 
+// カテゴリを決める構造体
 type Category struct {
 	Id        int    `json:"id"`
 	Name      string `json:"name"`
