@@ -28,7 +28,6 @@ func InitDB() *sql.DB {
 			amount REAL NOT NULL,
 			account TEXT NOT NULL DEFAULT 'cash',
 			date TEXT NOT NULL,
-			receipt_path TEXT,
 			created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 		);

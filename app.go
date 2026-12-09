@@ -84,7 +84,7 @@ func (a *App) GetEntries() ([]Entry, error) {
 	var entries []Entry
 	for rows.Next() {
 		var e Entry
-		// subcategory / memo / receipt_path は NULL になりうるため sql.NullString で受け取る
+		// subcategory / memo は NULL になりうるため sql.NullString で受け取る
 		var subcategory, memo sql.NullString
 		err := rows.Scan(
 			&e.Id, &e.Kind, &e.Category, &subcategory, &e.Title, &memo, &e.Amount, &e.Account, &e.Date, &e.CreatedAt, &e.UpdatedAt,
