@@ -10,6 +10,7 @@ import (
 // ファイル(vaullet.db)はリポジトリにコミットせず、ローカルに自動生成されます。
 func InitDB() *sql.DB {
 	db, err := sql.Open("sqlite", "vaullet.db")
+	db.SetMaxOpenConns(1)
 	if err != nil {
 		log.Fatal("データベースの接続に失敗しました: ", err)
 	}
@@ -34,7 +35,8 @@ func InitDB() *sql.DB {
 		color TEXT NOT NULL DEFAULT '#8884d8',
 		sort_order INTEGER NOT NULL DEFAULT 0,
 		created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-		updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+		updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		UNIQUE(name, kind)
 	);
 
 		CREATE TABLE IF NOT EXISTS entries (
