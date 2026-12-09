@@ -3,17 +3,18 @@ package main
 // Entry は家計簿の1記録を表す
 // Kind で収入/支出を区別用
 type Entry struct {
-	Id          int     `json:"id"`
-	Kind        string  `json:"kind"`        // income | expense
-	Category    string  `json:"category"`    // 食費 / 住居 / 交通 ...
-	Subcategory string  `json:"subcategory"` // 細分類（任意）
-	Title       string  `json:"title"`       // 項目名
-	Memo        string  `json:"memo"`        // 備考
-	Amount      float64 `json:"amount"`      // 金額（円、小数可）
-	Account     string  `json:"account"`     // cash / card / savings ...
-	Date        string  `json:"date"`        // YYYY-MM-DD
-	CreatedAt   string  `json:"created_at"`
-	UpdatedAt   string  `json:"updated_at"`
+	Id          int    `json:"id"`
+	Kind        string `json:"kind"`          // income | expense
+	AccountId   int    `json:"account_id"`    // 対象口座
+	ToAccountId int    `json:"to_account_id"` // 振替時の対象の口座
+	CategoryId  int    `json:"category_id"`   // カテゴリ設定時のid
+	Subcategory string `json:"subcategory"`   // 細分類（任意）
+	Title       string `json:"title"`         // 項目名
+	Memo        string `json:"memo"`          // 備考
+	Amount      int    `json:"amount"`        // 金額、円
+	Date        string `json:"date"`          // YYYY-MM-DD
+	CreatedAt   string `json:"created_at"`
+	UpdatedAt   string `json:"updated_at"`
 }
 
 // Accountは口座や財布などのお金を保管する場所
