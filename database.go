@@ -7,7 +7,6 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-// InitDB はデータベースを初期化して返します。
 // ファイル(vaullet.db)はリポジトリにコミットせず、ローカルに自動生成されます。
 func InitDB() *sql.DB {
 	db, err := sql.Open("sqlite", "vaullet.db")
@@ -16,7 +15,6 @@ func InitDB() *sql.DB {
 	}
 
 	// 家計簿の1記録 = entries
-	// amount は REAL(小数)。円単位で小数2桁までを想定しています。
 	query := `
 		CREATE TABLE IF NOT EXISTS entries (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
