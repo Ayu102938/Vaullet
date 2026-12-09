@@ -50,11 +50,11 @@ func (a *App) AddEntry(e Entry) (int64, error) {
 	// 安全なSQL文の準備
 	query := `
 	INSERT INTO entries (
-		kind, category, subcategory, title, memo, amount, account, date, receipt_path
-	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+		kind, category, subcategory, title, memo, amount, account, date
+	) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
 	`
 	// SQL文を実行し、？の部分に構造体のデータを当てはめる
-	result, err := a.db.Exec(query, e.Kind, e.Category, e.Subcategory, e.Title, e.Memo, e.Amount, e.Account, e.Date, e.ReceiptPath)
+	result, err := a.db.Exec(query, e.Kind, e.Category, e.Subcategory, e.Title, e.Memo, e.Amount, e.Account, e.Date)
 
 	// エラー情報をフロントエンドに返す
 	if err != nil {
@@ -70,7 +70,7 @@ func (a *App) AddEntry(e Entry) (int64, error) {
 func (a *App) GetEntries() ([]Entry, error) {
 	// データの取得
 	query := `
-	SELECT id, kind, category, subcategory, title, memo, amount, account, date, receipt_path, created_at, updated_at
+	SELECT id, kind, category, subcategory, title, memo, amount, account, date, created_at, updated_at
 	FROM entries
 	ORDER BY date DESC, id DESC
 	`
@@ -85,16 +85,15 @@ func (a *App) GetEntries() ([]Entry, error) {
 	for rows.Next() {
 		var e Entry
 		// subcategory / memo / receipt_path は NULL になりうるため sql.NullString で受け取る
-		var subcategory, memo, receiptPath sql.NullString
+		var subcategory, memo sql.NullString
 		err := rows.Scan(
-			&e.Id, &e.Kind, &e.Category, &subcategory, &e.Title, &memo, &e.Amount, &e.Account, &e.Date, &receiptPath, &e.CreatedAt, &e.UpdatedAt,
+			&e.Id, &e.Kind, &e.Category, &subcategory, &e.Title, &memo, &e.Amount, &e.Account, &e.Date, &e.CreatedAt, &e.UpdatedAt,
 		)
 		if err != nil {
 			return nil, err
 		}
 		e.Subcategory = subcategory.String
 		e.Memo = memo.String
-		e.ReceiptPath = receiptPath.String
 		// データをリストに追加
 		entries = append(entries, e)
 	}
