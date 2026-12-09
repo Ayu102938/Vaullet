@@ -10,10 +10,11 @@ import (
 // ファイル(vaullet.db)はリポジトリにコミットせず、ローカルに自動生成されます。
 func InitDB() *sql.DB {
 	db, err := sql.Open("sqlite", "vaullet.db")
-	db.SetMaxOpenConns(1)
 	if err != nil {
 		log.Fatal("データベースの接続に失敗しました: ", err)
 	}
+
+	db.SetMaxOpenConns(1)
 
 	// 家計簿の1記録 = entries
 	query := `
